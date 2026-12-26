@@ -5,6 +5,29 @@ Hệ thống phần mềm hỗ trợ quản lý tài chính và công việc chu
 - Công nghệ: React 19 + Vite (thư mục `frontend/unitas`), Node.js + Express 5 + MongoDB/Mongoose (thư mục `backend`)
 - Triển khai: Vercel (web), Render (máy chủ), MongoDB Atlas; GitHub Actions kiểm tra và tự deploy (xem [DEPLOY.md](DEPLOY.md))
 
+## Tính năng chính
+
+- **Phòng trọ:** tạo phòng, mời bằng mã, duyệt thành viên, chuyển quyền thủ quỹ
+- **Tài chính:** đóng tiền vào quỹ, chi từ quỹ, hạn mức chi, quyết toán, thống kê theo tháng
+- **Thanh toán:** mã QR chuyển khoản, tự xác nhận tiền vào qua SePay
+- **Nhập khoản chi nhanh:** quét hóa đơn bằng AI hoặc đọc bằng giọng nói
+- **Việc phòng:** lịch trực vệ sinh xoay vòng
+- **Tài khoản:** đăng nhập bằng mật khẩu hoặc Google, xác nhận qua email, quên mật khẩu
+- **Điện thoại:** giao diện riêng cho màn hình nhỏ, cài được như ứng dụng (PWA)
+
+## Dự án nhóm và phần tôi phụ trách
+
+Unitas là dự án nhóm. Đây là bản sao trên trang cá nhân của tôi, tách từ repo chung của nhóm.
+
+**Tôi ([thanhphuong112004](https://github.com/thanhphuong112004)) phụ trách:**
+
+- **Backend:** API tài khoản, phòng, tài chính, việc phòng, thông báo và thống kê; gói các thao tác tiền trong transaction của MongoDB
+- **Frontend:** nối giao diện với API thật, làm lại các trang tài chính, việc phòng, cài đặt phòng và bản điện thoại
+- **Tích hợp:** đăng nhập Google, gửi email, SePay, quét hóa đơn và nhập bằng giọng nói
+- **Kiểm thử và triển khai:** test tính tiền và test API, GitHub Actions kiểm tra rồi tự deploy lên Vercel và Render, sao lưu cơ sở dữ liệu mỗi ngày có mã hóa
+
+**Thành viên cùng nhóm (`thanh`):** giao diện ban đầu của đăng nhập, đăng ký, quỹ chung, thanh toán và thống kê; bản đầu của backend phòng và liên kết SePay.
+
 ## Chạy trên máy
 
 Cần: Node.js 22 trở lên, Git, và một cơ sở dữ liệu MongoDB (tạo miễn phí trên [MongoDB Atlas](https://www.mongodb.com/atlas) hoặc cài MongoDB Community trên máy).
@@ -12,7 +35,7 @@ Cần: Node.js 22 trở lên, Git, và một cơ sở dữ liệu MongoDB (tạo
 **1. Lấy mã nguồn và cài thư viện**
 
 ```powershell
-git clone https://github.com/ThocodeVN/Unitas.git
+git clone https://github.com/thanhphuong112004/Unitas.git
 cd Unitas
 npm ci --prefix backend
 npm ci --prefix frontend/unitas
